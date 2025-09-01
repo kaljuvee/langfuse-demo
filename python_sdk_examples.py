@@ -7,16 +7,26 @@ for AI evaluations including scores, observations, and tags.
 """
 
 from langfuse import Langfuse
+import os
 from datetime import datetime
 import json
 import uuid
 import time
 
-# Initialize Langfuse client
+# Initialize Langfuse client from environment variables (Cloud by default)
+LANGFUSE_HOST = os.getenv("LANGFUSE_HOST", "https://cloud.langfuse.com")
+LANGFUSE_PUBLIC_KEY = os.getenv("LANGFUSE_PUBLIC_KEY")
+LANGFUSE_SECRET_KEY = os.getenv("LANGFUSE_SECRET_KEY")
+
+if not LANGFUSE_PUBLIC_KEY or not LANGFUSE_SECRET_KEY:
+    raise RuntimeError(
+        "Missing Langfuse credentials. Set LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY (and optionally LANGFUSE_HOST)."
+    )
+
 langfuse = Langfuse(
-    secret_key="sk-lf-7733bbe5-8491-4efb-b348-2cb721d127ef",
-    public_key="pk-lf-d76ad5fc-231d-4a4b-a129-0fb12dd09826",
-    host="http://localhost:3000"
+    secret_key=LANGFUSE_SECRET_KEY,
+    public_key=LANGFUSE_PUBLIC_KEY,
+    host=LANGFUSE_HOST
 )
 
 # =============================================================================
